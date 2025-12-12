@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talált Tárgyak</title>
+    <meta name="description" content="Az iskolában talált és elveszett tárgyak nyilvántartására szolgáló rendszer">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-responsive.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="icon" type="image/png"
+        href="https://mateszalka-gepeszeti.cms.intezmeny.edir.hu/uploads/gepesz_alap_5d3a12540c.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <img src="https://mateszalka-gepeszeti.cms.intezmeny.edir.hu/uploads/gepesz_alap_5d3a12540c.png"
+                        alt="Logo" class="logo-icon">
+                    Talált Tárgyak
+                </h1>
+                <div id="userProfile" class="user-profile" style="display: none;">
+                    <div class="user-info">
+                        <span class="user-name" id="userName"></span>
+                        <span class="user-email" id="userEmail"></span>
+                    </div>
+                    <button id="logoutMainBtn" class="logout-btn-main">
+                        <span>🚪</span> Kilépés
+                    </button>
+                </div>
+                <button id="adminBtn" class="admin-btn" style="display: none;">
+                    <span>⚙️</span> Admin
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content" id="mainContent" style="display: none;">
+            <section class="hero-section">
+                <h2 class="hero-title">Elveszíttél vagy találtál valamit?</h2>
+                <p class="hero-subtitle">Segítünk megtalálni az elveszett tárgyakat!</p>
+            </section>
+
+            <div class="content-grid">
+                <section class="card add-item-section">
+                    <h3 class="card-title">
+                        <span class="title-icon">➕</span>
+                        Tárgy Bejelentése
+                    </h3>
+                    <form id="addItemForm" class="item-form">
+                        <div class="form-section">
+                            <h4 class="form-section-title">Tárgy Adatai</h4>
+                            <div class="form-group">
+                                <label for="itemName">Tárgy megnevezése *</label>
+                                <input type="text" id="itemName" required placeholder="pl. Kék tolltartó">
+                            </div>
+                            <div class="form-group">
+                                <label for="itemCategory">Kategória *</label>
+                                <select id="itemCategory" required>
+                                    <option value="">Válassz kategóriát...</option>
+                                    <option value="Kulcs">Kulcs</option>
+                                    <option value="Telefon">Telefon</option>
+                                    <option value="Könyv">Könyv</option>
+                                    <option value="Ruházat">Ruházat</option>
+                                    <option value="Táska">Táska</option>
+                                    <option value="Tolltartó">Tolltartó</option>
+                                    <option value="Ékszer">Ékszer</option>
+                                    <option value="Egyéb">Egyéb</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="itemDescription">Részletes leírás *</label>
+                                <textarea id="itemDescription" required rows="3"
+                                    placeholder="Írd le részletesen a tárgyat (szín, méret, egyedi jellemzők...)"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="itemLocation">Hol találták/veszett el? *</label>
+                                <input type="text" id="itemLocation" required
+                                    placeholder="pl. Tornaterem, 2. emeleti folyosó">
+                            </div>
+                            <div class="form-group">
+                                <label for="itemDate">Dátum *</label>
+                                <input type="date" id="itemDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="itemImage">Kép a tárgyról (opcionális)</label>
+                                <input type="file" id="itemImage" accept="image/*">
+                                <div id="imagePreview" class="image-preview"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 class="form-section-title">Bejelentő Adatai</h4>
+                            <div class="form-group">
+                                <label for="reporterName">Név *</label>
+                                <input type="text" id="reporterName" required placeholder="Teljes neved">
+                            </div>
+                            <div class="form-group">
+                                <label for="reporterClass">Osztály *</label>
+                                <input type="text" id="reporterClass" required placeholder="pl. 9.A">
+                            </div>
+                            <div class="form-group">
+                                <label for="reporterEmail">Email cím *</label>
+                                <input type="email" id="reporterEmail" required placeholder="pelda@iskola.hu">
+                            </div>
+                            <div class="form-group">
+                                <label for="reporterPhone">Telefonszám (opcionális)</label>
+                                <input type="tel" id="reporterPhone" placeholder="+36 30 123 4567">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <span>📤</span>
+                            Tárgy Bejelentése
+                        </button>
+                    </form>
+                </section>
+
+                <section class="card search-section">
+                    <h3 class="card-title">
+                        <span class="title-icon">🔎</span>
+                        Keresés és Listázás
+                    </h3>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput"
+                            placeholder="Keresés tárgy neve, kategória vagy helyszín szerint...">
+                        <button id="searchBtn" class="icon-btn">🔍</button>
+                    </div>
+                    <div class="filter-group">
+                        <select id="categoryFilter">
+                            <option value="">Összes kategória</option>
+                            <option value="Kulcs">Kulcs</option>
+                            <option value="Telefon">Telefon</option>
+                            <option value="Könyv">Könyv</option>
+                            <option value="Ruházat">Ruházat</option>
+                            <option value="Táska">Táska</option>
+                            <option value="Tolltartó">Tolltartó</option>
+                            <option value="Ékszer">Ékszer</option>
+                            <option value="Egyéb">Egyéb</option>
+                        </select>
+                    </div>
+                    <div id="itemsList" class="items-list">
+                        <div class="empty-state">
+                            <span class="empty-icon">📦</span>
+                            <p>Még nincsenek bejelentett tárgyak</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal active">
+        <div class="modal-content auth-modal-content">
+            <h2 class="modal-title">Bejelentkezés szükséges</h2>
+            <p class="auth-subtitle">Csak bejelentkezett tanulók használhatják a rendszert</p>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Bejelentkezés</button>
+                <button class="auth-tab" data-tab="register">Regisztráció</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginTab" class="auth-tab-content active">
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email cím</label>
+                        <input type="email" id="loginEmail" required placeholder="pelda@iskola.hu">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Jelszó</label>
+                        <input type="password" id="loginPassword" required placeholder="********">
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span>🔐</span> Bejelentkezés
+                    </button>
+                </form>
+            </div>
+
+            <!-- Registration Form -->
+            <div id="registerTab" class="auth-tab-content">
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName">Teljes név *</label>
+                        <input type="text" id="registerName" required placeholder="Nagy János">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerClass">Osztály *</label>
+                        <input type="text" id="registerClass" required placeholder="9.A">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email cím *</label>
+                        <input type="email" id="registerEmail" required placeholder="pelda@iskola.hu">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Jelszó * (min. 6 karakter)</label>
+                        <input type="password" id="registerPassword" required placeholder="********" minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPasswordConfirm">Jelszó megerősítése *</label>
+                        <input type="password" id="registerPasswordConfirm" required placeholder="********"
+                            minlength="6">
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span>✍️</span> Regisztráció
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Modal (for admin users only) -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <div class="admin-header">
+                <h2 class="modal-title">Admin Felület</h2>
+                <button id="closeAdminBtn" class="cancel-btn">Bezárás</button>
+            </div>
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalItems">0</span>
+                    <span class="stat-label">Összes tárgy</span>
+                </div>
+            </div>
+            <div id="adminItemsList" class="admin-items-list"></div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

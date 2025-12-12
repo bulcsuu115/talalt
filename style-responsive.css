@@ -1,0 +1,252 @@
+/* Enhanced responsive CSS additions - append to style.css */
+
+/* Header Right Section */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Simplified User Profile */
+.user-profile {
+    display: flex !important;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-email {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.logout-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.625rem 1.25rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+    white-space: nowrap;
+}
+
+.logout-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ===================================
+   ENHANCED RESPONSIVE DESIGN
+   =================================== */
+
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Enhanced transitions */
+button,
+.card,
+.item-card,
+.admin-item-card {
+    transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+/* Improved hover animations */
+.card:hover,
+.item-card:hover,
+.admin-item-card:hover {
+    transform: translateY(-6px) scale(1.01);
+}
+
+/* Mobile: < 600px */
+@media (max-width: 600px) {
+    .hero-title {
+        font-size: 1.75rem;
+        line-height: 1.2;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .header {
+        padding: 0.875rem 1rem;
+    }
+
+    .header-content {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .logo {
+        font-size: 1rem;
+    }
+
+    .logo-icon {
+        height: 2rem;
+    }
+
+    .header-right {
+        width: 100%;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .user-profile {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .logout-btn,
+    .admin-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .main-content {
+        padding: 1.5rem 1rem;
+    }
+
+    .hero-section {
+        margin-bottom: 2rem;
+        padding: 1rem 0;
+    }
+
+    .content-grid {
+        gap: 1.5rem;
+    }
+
+    .card {
+        padding: 1.5rem;
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+    }
+
+    /* Forms */
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px;
+        padding: 1rem;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 1.125rem;
+    }
+
+    /* Search */
+    .search-bar {
+        flex-direction: column;
+    }
+
+    .icon-btn {
+        width: 100%;
+    }
+
+    /* Items */
+    .item-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .item-name {
+        font-size: 1rem;
+    }
+
+    /* Modal */
+    .modal-content {
+        width: 95%;
+        padding: 1.5rem;
+    }
+
+    .modal-title {
+        font-size: 1.5rem;
+    }
+
+    /* Admin */
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-item-card {
+        flex-direction: column;
+    }
+
+    .delete-btn {
+        width: 100%;
+    }
+
+    .notification {
+        left: 0.75rem;
+        right: 0.75rem;
+        max-width: calc(100% - 1.5rem);
+    }
+}
+
+/* Tablet: 600px - 968px */
+@media (min-width: 600px) and (max-width: 968px) {
+    .hero-title {
+        font-size: 2.25rem;
+    }
+
+    .header {
+        padding: 1rem 1.5rem;
+    }
+
+    .main-content {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .card {
+        padding: 1.875rem;
+    }
+
+    .admin-stats {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+/* Desktop enhancements: > 1400px */
+@media (min-width: 1400px) {
+
+    .header-content,
+    .main-content {
+        max-width: 1400px;
+    }
+
+    .card {
+        padding: 2.5rem;
+    }
+
+    .items-list {
+        max-height: 1200px;
+    }
+}
+
+/* Touch devices */
+@media (hover: none) and (pointer: coarse) {
+    button {
+        min-height: 44px;
+    }
+
+    button:active {
+        transform: scale(0.98);
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

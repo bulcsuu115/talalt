@@ -1,0 +1,36 @@
+{
+  "name": "talalt-targyak",
+  "version": "1.0.0",
+  "description": "Lost and Found system for school with authentication and database",
+  "main": "index.html",
+  "scripts": {
+    "server": "node server.js",
+    "dev": "concurrently \"node server.js\" \"npx serve . -p 3001\"",
+    "start": "node server-production.js",
+    "build": "echo 'No build step required'"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "lowdb": "^1.0.0",
+    "pg": "^8.11.3",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1",
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "lost-and-found",
+    "school",
+    "authentication"
+  ],
+  "author": "",
+  "license": "MIT"
+}
